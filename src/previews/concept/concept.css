@@ -1,0 +1,872 @@
+.pvsp-concept {
+  --canvas: #f6f7f5;
+  --surface: #ecefe9;
+  --surface-alt: #e7ebf0;
+  --ink: #12171e;
+  --muted: #55606e;
+  --line: #d6dce3;
+  --line-strong: #bfc7d2;
+  --cobalt: #0d4bc7;
+  --cobalt-deep: #093796;
+  --cobalt-tint: #e8eefb;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: var(--font-concept-sans), 'Segoe UI', sans-serif;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+.pvsp-concept *,
+.pvsp-concept *::before,
+.pvsp-concept *::after {
+  box-sizing: border-box;
+}
+
+.pvsp-concept a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pvsp-concept h1,
+.pvsp-concept h2,
+.pvsp-concept h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.pvsp-concept p {
+  margin: 0;
+}
+
+.pvsp-concept .c-wrap {
+  width: min(1240px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.pvsp-concept .c-mono {
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+}
+
+.pvsp-concept .c-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Preview utility strip — hidden during screenshot capture */
+.pvsp-concept-chrome {
+  background: #11151b;
+  color: #e6ebf2;
+  font: 600 0.76rem/1.3 system-ui, sans-serif;
+  padding: 0.42rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pvsp-concept-chrome a {
+  color: #9ec0ff;
+  margin-left: 0.85rem;
+}
+
+body.pvsp-shot .pvsp-concept-chrome {
+  display: none;
+}
+
+/* Compact header */
+.pvsp-concept .c-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--canvas) 92%, white);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.pvsp-concept .c-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 3.75rem;
+}
+
+.pvsp-concept .c-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.pvsp-concept .c-mark {
+  width: 10px;
+  height: 22px;
+  background: var(--cobalt);
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.pvsp-concept .c-wordmark {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.pvsp-concept .c-submark {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding-left: 0.55rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+.pvsp-concept .c-nav {
+  display: flex;
+  gap: 1.45rem;
+  margin-left: 0.75rem;
+}
+
+.pvsp-concept .c-nav a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pvsp-concept .c-nav a:hover {
+  color: var(--cobalt);
+}
+
+.pvsp-concept .c-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+}
+
+.pvsp-concept .c-tel {
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-right: 0.35rem;
+}
+
+.pvsp-concept .c-tel:hover {
+  color: var(--cobalt);
+}
+
+.pvsp-concept .c-icon-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.pvsp-concept .c-icon-btn:hover,
+.pvsp-concept .c-icon-btn[aria-expanded='true'] {
+  background: var(--cobalt-tint);
+  color: var(--cobalt);
+}
+
+.pvsp-concept .c-icon-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.pvsp-concept .c-menu-btn {
+  display: none;
+}
+
+.pvsp-concept .c-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cobalt);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.58rem 0.95rem;
+  border-radius: 3px;
+}
+
+.pvsp-concept .c-quote:hover {
+  background: var(--cobalt-deep);
+}
+
+.pvsp-concept .c-search-drawer {
+  display: none;
+  padding-bottom: 0.75rem;
+}
+
+.pvsp-concept .c-search-drawer.is-open {
+  display: block;
+}
+
+.pvsp-concept .c-search-drawer form {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+}
+
+.pvsp-concept .c-search-drawer input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  background: transparent;
+}
+
+.pvsp-concept .c-search-drawer button {
+  border: 0;
+  background: var(--ink);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  padding: 0 1.05rem;
+  cursor: pointer;
+}
+
+.pvsp-concept .c-mobile-nav {
+  display: none;
+}
+
+/* Opening — compact height so catalogue peeks into the first desktop viewport */
+.pvsp-concept .c-hero {
+  position: relative;
+  overflow: clip;
+  padding: 2.35rem 0 2.6rem;
+}
+
+.pvsp-concept .c-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.pvsp-concept .c-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  margin-bottom: 1rem;
+}
+
+.pvsp-concept .c-kicker::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--cobalt);
+}
+
+.pvsp-concept .c-hero h1 {
+  font-size: clamp(2.65rem, 4.7vw, 4.15rem);
+  max-width: 11ch;
+  margin-bottom: 0.95rem;
+  color: var(--ink);
+}
+
+.pvsp-concept .c-deck {
+  font-size: 1.06rem;
+  color: var(--muted);
+  max-width: 28rem;
+  margin-bottom: 1.45rem;
+}
+
+.pvsp-concept .c-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.pvsp-concept .c-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.78rem 1.15rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.pvsp-concept .c-btn-primary {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.pvsp-concept .c-btn-primary:hover {
+  background: var(--cobalt-deep);
+}
+
+.pvsp-concept .c-btn-line {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.pvsp-concept .c-btn-line:hover {
+  border-color: var(--ink);
+}
+
+/* Oversized unframed assembly visual overlapping a deliberate cobalt accent */
+.pvsp-concept .c-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 410px;
+  padding: 0.5rem 0;
+}
+
+.pvsp-concept .c-cobalt-accent {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  width: 62%;
+  height: 76%;
+  background: linear-gradient(155deg, var(--cobalt) 0%, var(--cobalt-deep) 100%);
+  pointer-events: none;
+}
+
+.pvsp-concept .c-cobalt-accent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.55;
+}
+
+.pvsp-concept .c-assembly-svg {
+  position: relative;
+  z-index: 2;
+  width: min(104%, 495px);
+  height: auto;
+  transform: translateX(-6%);
+  filter: drop-shadow(0 18px 28px rgba(14, 24, 38, 0.14));
+}
+
+.pvsp-concept .c-slot-caption {
+  position: absolute;
+  left: 6%;
+  bottom: 0.25rem;
+  z-index: 3;
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pvsp-concept .c-slot-caption::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--cobalt);
+  display: inline-block;
+}
+
+/* Section 01: Catalogue — featured range + compact list on light canvas */
+.pvsp-concept .c-catalogue {
+  border-top: 1px solid var(--line);
+  padding: 2.35rem 0 3.75rem;
+}
+
+.pvsp-concept .c-section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.pvsp-concept .c-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pvsp-concept .c-section-label strong {
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.pvsp-concept .c-section-bar h2 {
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+}
+
+.pvsp-concept .c-section-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.pvsp-concept .c-catalogue-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Featured range */
+.pvsp-concept .c-featured-range {
+  position: relative;
+  background: var(--surface);
+  padding: 1.65rem 1.75rem 1.75rem;
+  border-top: 3px solid var(--cobalt);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pvsp-concept .c-range-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pvsp-concept .c-range-visual {
+  display: grid;
+  place-items: center;
+  padding: 0.6rem 0 0.2rem;
+}
+
+.pvsp-concept .c-range-svg {
+  width: min(100%, 340px);
+  height: auto;
+}
+
+.pvsp-concept .c-featured-range h3 {
+  font-size: 1.65rem;
+}
+
+.pvsp-concept .c-featured-range p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  max-width: 30rem;
+}
+
+.pvsp-concept .c-featured-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.pvsp-concept .c-featured-foot span {
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.pvsp-concept .c-featured-foot a {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--cobalt);
+}
+
+/* Compact range list */
+.pvsp-concept .c-range-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-strong);
+}
+
+.pvsp-concept .c-range-row {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  padding: 1.15rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 140ms ease;
+}
+
+.pvsp-concept .c-range-row:hover {
+  border-bottom-color: var(--cobalt);
+}
+
+.pvsp-concept .c-range-row:hover h3,
+.pvsp-concept .c-range-row:hover .c-arrow {
+  color: var(--cobalt);
+}
+
+.pvsp-concept .c-row-num {
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.pvsp-concept .c-range-row h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.pvsp-concept .c-range-row p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 32rem;
+}
+
+.pvsp-concept .c-arrow {
+  font-size: 1.1rem;
+  color: var(--muted);
+  align-self: center;
+}
+
+.pvsp-concept .c-specialist-strip {
+  margin-top: 1.35rem;
+  padding: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+}
+
+.pvsp-concept .c-specialist-strip .c-mono {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pvsp-concept .c-specialist-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.pvsp-concept .c-specialist-links a:hover {
+  color: var(--cobalt);
+}
+
+/* Section 02: Featured project — distinct editorial spread on light canvas */
+.pvsp-concept .c-project {
+  border-top: 1px solid var(--line);
+  padding: 3.25rem 0 4.25rem;
+}
+
+.pvsp-concept .c-project .c-section-bar {
+  margin-bottom: 1.25rem;
+}
+
+.pvsp-concept .c-project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.pvsp-concept .c-project-stage {
+  position: relative;
+  padding: 0 0 1.5rem 1.5rem;
+}
+
+.pvsp-concept .c-project-accent {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36%;
+  height: 46%;
+  background: var(--cobalt);
+  pointer-events: none;
+}
+
+.pvsp-concept .c-project-slot {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 16 / 10;
+  background:
+    linear-gradient(135deg, rgba(18, 23, 30, 0.035) 25%, transparent 25%) 0 0 / 20px 20px,
+    var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.35rem;
+}
+
+.pvsp-concept .c-project-slot-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pvsp-concept .c-project-slot-center {
+  text-align: center;
+  margin: auto 0;
+}
+
+.pvsp-concept .c-project-slot-center strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.pvsp-concept .c-project-slot-center span {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.pvsp-concept .c-project-copy {
+  padding-top: 0.35rem;
+}
+
+.pvsp-concept .c-project-copy h2 {
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+  margin: 0.65rem 0 0.85rem;
+}
+
+.pvsp-concept .c-project-copy > p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  margin-bottom: 1.5rem;
+}
+
+.pvsp-concept .c-ledger {
+  margin: 0 0 1.65rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.pvsp-concept .c-ledger div {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.pvsp-concept .c-ledger dt {
+  font-family: var(--font-concept-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.12rem;
+}
+
+.pvsp-concept .c-ledger dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.pvsp-concept .c-text-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.pvsp-concept .c-text-links a {
+  color: var(--cobalt);
+}
+
+/* Quiet architectural footer */
+.pvsp-concept .c-footer {
+  border-top: 1px solid var(--line-strong);
+  padding: 2rem 0 2.5rem;
+}
+
+.pvsp-concept .c-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.pvsp-concept .c-footer strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.pvsp-concept .c-footer a:hover {
+  color: var(--cobalt);
+}
+
+.pvsp-concept .c-footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Mobile (390px target) */
+@media (max-width: 900px) {
+  .pvsp-concept .c-wrap {
+    width: min(100% - 1.5rem, 1240px);
+  }
+
+  .pvsp-concept .c-header-row {
+    min-height: 3.35rem;
+    gap: 0.5rem;
+  }
+
+  .pvsp-concept .c-submark,
+  .pvsp-concept .c-nav,
+  .pvsp-concept .c-tel {
+    display: none;
+  }
+
+  .pvsp-concept .c-menu-btn {
+    display: inline-grid;
+  }
+
+  .pvsp-concept .c-quote {
+    padding: 0.48rem 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .pvsp-concept .c-mobile-nav {
+    display: none;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    padding-bottom: 0.4rem;
+  }
+
+  .pvsp-concept .c-mobile-nav.is-open {
+    display: flex;
+  }
+
+  .pvsp-concept .c-mobile-nav a {
+    padding: 0.72rem 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+  }
+
+  .pvsp-concept .c-hero {
+    padding: 1.25rem 0 1.5rem;
+  }
+
+  .pvsp-concept .c-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .pvsp-concept .c-kicker {
+    margin-bottom: 0.55rem;
+    font-size: 0.7rem;
+  }
+
+  .pvsp-concept .c-hero h1 {
+    font-size: 2.25rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .pvsp-concept .c-deck {
+    font-size: 0.96rem;
+    margin-bottom: 1rem;
+  }
+
+  .pvsp-concept .c-btn {
+    padding: 0.68rem 0.95rem;
+    font-size: 0.88rem;
+  }
+
+  .pvsp-concept .c-stage {
+    min-height: 295px;
+    padding: 0.25rem 0 1.4rem;
+  }
+
+  .pvsp-concept .c-cobalt-accent {
+    top: 10%;
+    right: -0.75rem;
+    width: 68%;
+    height: 76%;
+  }
+
+  .pvsp-concept .c-assembly-svg {
+    width: min(92%, 310px);
+    transform: translateX(-4%);
+  }
+
+  .pvsp-concept .c-catalogue {
+    padding: 2rem 0 2.75rem;
+  }
+
+  .pvsp-concept .c-catalogue-grid,
+  .pvsp-concept .c-project-grid,
+  .pvsp-concept .c-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .pvsp-concept .c-featured-range {
+    padding: 1.25rem;
+  }
+
+  .pvsp-concept .c-range-row {
+    grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+    padding: 0.95rem 0;
+  }
+
+  .pvsp-concept .c-project {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .pvsp-concept .c-project-stage {
+    padding: 0 0 0.9rem 0.9rem;
+  }
+
+  .pvsp-concept .c-project-slot {
+    padding: 0.9rem 1rem;
+  }
+
+  .pvsp-concept .c-slot-caption {
+    left: 0;
+  }
+
+  .pvsp-concept .c-ledger div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

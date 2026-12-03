@@ -29,18 +29,58 @@ export default function PreviewComparePage() {
           Design preview comparison
         </h1>
         <p style={{ color: '#526072', maxWidth: '40rem', fontSize: '1.05rem' }}>
-          Current focus: one product-launch homepage direction for approval. Earlier A/B/C catalogue previews remain
-          available below. Styles are scoped and noindexed. The live site, admin and quote workflow are unchanged.
+          Current focus: standalone visual concept with an unframed assembly cutout overlapping a cobalt accent,
+          compact opening revealing the catalogue, featured range + indexed list, and an editorial project spread.
         </p>
         <article
           style={{
             background: 'white',
-            border: '2px solid #1d4e89',
+            border: '2px solid #0d4bc7',
             padding: '1.25rem 1.35rem',
             marginTop: '1.5rem',
           }}
         >
-          <h2 style={{ margin: '0 0 0.4rem', fontSize: '1.35rem' }}>Reset visual direction</h2>
+          <h2 style={{ margin: '0 0 0.4rem', fontSize: '1.35rem' }}>Standalone visual concept</h2>
+          <p style={{ margin: '0 0 1rem', color: '#526072' }}>
+            Unified light canvas, unframed valve assembly cutout overlapping a cobalt accent, compact opening showing
+            the start of the catalogue, featured Ball Valves range + compact range list, and editorial project spread.
+          </p>
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', margin: 0 }}>
+            <Link
+              href="/preview/concept"
+              style={{
+                background: '#0d4bc7',
+                color: 'white',
+                textDecoration: 'none',
+                fontWeight: 700,
+                padding: '0.65rem 0.9rem',
+              }}
+            >
+              Open concept preview
+            </Link>
+            <Link
+              href="/preview/concept/review"
+              style={{
+                border: '1px solid #d5dde6',
+                color: '#172033',
+                textDecoration: 'none',
+                fontWeight: 700,
+                padding: '0.65rem 0.9rem',
+              }}
+            >
+              Desktop &amp; mobile review
+            </Link>
+          </p>
+        </article>
+        <article
+          style={{
+            background: 'white',
+            border: '1px solid #d5dde6',
+            padding: '1.25rem 1.35rem',
+            marginTop: '1rem',
+          }}
+        >
+          <h2 style={{ margin: '0 0 0.4rem', fontSize: '1.2rem' }}>Previous reset direction (archived)</h2>
           <p style={{ margin: '0 0 1rem', color: '#526072' }}>
             Cobalt hero, text wordmark, neutral photo slots, light catalogue and charcoal project band.
           </p>
