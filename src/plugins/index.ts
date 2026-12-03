@@ -10,23 +10,34 @@ import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/
 import { searchFields } from '@/search/fieldOverrides'
 import { beforeSyncWithSearch } from '@/search/beforeSync'
 
-import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
-const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
+const generateTitle: GenerateTitle = ({ doc }) => {
+  if (doc && 'meta' in doc && doc.meta && typeof doc.meta === 'object' && 'title' in doc.meta && doc.meta.title) {
+    return String(doc.meta.title)
+  }
+  if (doc && 'title' in doc && doc.title) return `${doc.title} | Process Valve Solutions`
+  return 'Process Valve Solutions'
 }
 
-const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
+const generateURL: GenerateURL = ({ doc }) => {
   const url = getServerSideURL()
-
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  if (doc && 'previewPath' in doc && typeof doc.previewPath === 'string') return `${url}${doc.previewPath}`
+  if (doc && 'slug' in doc && doc.slug === 'home') return url
+  if (doc && 'slug' in doc && doc.slug) return `${url}/${doc.slug}`
+  return url
 }
 
 export const plugins: Plugin[] = [
   redirectsPlugin({
-    collections: ['pages', 'posts'],
+    collections: ['pages', 'product-families', 'product-categories', 'services', 'case-studies'],
     overrides: {
+      labels: { singular: 'Redirect', plural: 'Redirects' },
+      admin: {
+        group: 'Site',
+        description:
+          'Permanent redirects for addresses that have moved. Use a path such as /old-page and a custom URL such as /products/ball-valves.',
+      },
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
@@ -81,7 +92,7 @@ export const plugins: Plugin[] = [
     },
   }),
   searchPlugin({
-    collections: ['posts'],
+    collections: ['product-families', 'services', 'case-studies', 'pages', 'product-categories'],
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
       fields: ({ defaultFields }) => {

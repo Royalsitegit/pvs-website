@@ -5,8 +5,11 @@ import { revalidateTag } from 'next/cache'
 export const revalidateHeader: GlobalAfterChangeHook = ({ doc, req: { payload, context } }) => {
   if (!context.disableRevalidate) {
     payload.logger.info(`Revalidating header`)
-
-    revalidateTag('global_header', 'max')
+    try {
+      revalidateTag('global_header', 'max')
+    } catch {
+      // Seed scripts run outside a Next.js request.
+    }
   }
 
   return doc

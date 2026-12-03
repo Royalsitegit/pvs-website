@@ -1,88 +1,95 @@
-import type { Metadata } from 'next/types'
-
-import { CollectionArchive } from '@/components/CollectionArchive'
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
+import Link from 'next/link'
 import React from 'react'
-import { Search } from '@/search/Component'
-import PageClient from './page.client'
-import { CardPostData } from '@/components/Card'
 
-type Args = {
-  searchParams: Promise<{
-    q: string
-  }>
-}
-export default async function Page({ searchParams: searchParamsPromise }: Args) {
-  const { q: query } = await searchParamsPromise
-  const payload = await getPayload({ config: configPromise })
+import { findPublished, payload } from '@/lib/cms'
+import { pageMeta } from '@/lib/meta'
 
-  const posts = await payload.find({
-    collection: 'search',
-    depth: 1,
-    limit: 12,
-    select: {
-      title: true,
-      slug: true,
-      categories: true,
-      meta: true,
-    },
-    // pagination: false reduces overhead if you don't need totalDocs
-    pagination: false,
-    ...(query
-      ? {
-          where: {
-            or: [
-              {
-                title: {
-                  like: query,
-                },
-              },
-              {
-                'meta.description': {
-                  like: query,
-                },
-              },
-              {
-                'meta.title': {
-                  like: query,
-                },
-              },
-              {
-                slug: {
-                  like: query,
-                },
-              },
-            ],
-          },
-        }
-      : {}),
+export const dynamic = 'force-dynamic'
+
+type Args = { searchParams: Promise<{ q?: string }> }
+
+export function generateMetadata() {
+  return pageMeta({
+    title: 'Search | Process Valve Solutions',
+    description: 'Search Process Valve Solutions by manufacturer, series or model.',
+    path: '/search',
+    indexable: false,
   })
+}
+
+export default async function SearchPage({ searchParams }: Args) {
+  const { q = '' } = await searchParams
+  const term = q.trim()
+  let families: Awaited<ReturnType<typeof findPublished<'product-families'>>> = []
+  let categories: Awaited<ReturnType<typeof findPublished<'product-categories'>>> = []
+  let services: Awaited<ReturnType<typeof findPublished<'services'>>> = []
+
+  if (term) {
+    const cms = await payload()
+    const makers = await cms.find({
+      collection: 'manufacturers',
+      where: { name: { like: term } },
+      limit: 20,
+    })
+    const makerIds = makers.docs.map((maker) => maker.id)
+    families = await findPublished('product-families', {
+      or: [
+        { title: { like: term } },
+        { reference: { like: term } },
+        { summary: { like: term } },
+        ...(makerIds.length ? [{ manufacturer: { in: makerIds } }] : []),
+      ],
+    })
+    categories = await findPublished('product-categories', {
+      or: [{ title: { like: term } }, { summary: { like: term } }],
+    })
+    services = await findPublished('services', {
+      or: [{ title: { like: term } }, { summary: { like: term } }],
+    })
+  }
 
   return (
-    <div className="pt-24 pb-24">
-      <PageClient />
-      <div className="container mb-16">
-        <div className="prose dark:prose-invert max-w-none text-center">
-          <h1 className="mb-8 lg:mb-16">Search</h1>
-
-          <div className="max-w-[50rem] mx-auto">
-            <Search />
-          </div>
-        </div>
-      </div>
-
-      {posts.totalDocs > 0 ? (
-        <CollectionArchive posts={posts.docs as CardPostData[]} />
-      ) : (
-        <div className="container">No results found.</div>
-      )}
+    <div className="pvs-wrap pvs-page">
+      <h1>Search</h1>
+      <form className="pvs-search" action="/search" method="get">
+        <label className="pvs-sr" htmlFor="search-q">
+          Search
+        </label>
+        <input id="search-q" name="q" defaultValue={term} placeholder="Manufacturer, series or model" />
+        <button type="submit">Search</button>
+      </form>
+      {!term ? <p>Enter a manufacturer, series or model.</p> : null}
+      {term && !families.length && !categories.length && !services.length ? (
+        <p>No published results for “{term}”.</p>
+      ) : null}
+      {families.map((product) => {
+        const category = product.category
+        const href =
+          product.previewPath ||
+          (category && typeof category === 'object' ? `/products/${category.slug}/${product.slug}` : '/products')
+        return (
+          <Link className="pvs-result" key={product.id} href={href}>
+            <p className="pvs-kicker">Product</p>
+            <h2>{product.title}</h2>
+            {product.reference ? <p>Reference {product.reference}</p> : null}
+            <p>{product.summary}</p>
+          </Link>
+        )
+      })}
+      {categories.map((category) => (
+        <Link className="pvs-result" key={category.id} href={`/products/${category.slug}`}>
+          <p className="pvs-kicker">Category</p>
+          <h2>{category.title}</h2>
+          <p>{category.summary}</p>
+        </Link>
+      ))}
+      {services.map((service) => (
+        <Link className="pvs-result" key={service.id} href={`/services/${service.slug}`}>
+          <p className="pvs-kicker">Service</p>
+          <h2>{service.title}</h2>
+          <p>{service.summary}</p>
+        </Link>
+      ))}
     </div>
   )
-}
-
-export function generateMetadata(): Metadata {
-  return {
-    title: `Payload Website Template Search`,
-  }
 }

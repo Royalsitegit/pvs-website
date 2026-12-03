@@ -4,9 +4,9 @@ const BeforeLogin: React.FC = () => {
   return (
     <div>
       <p>
-        <b>Welcome to your dashboard!</b>
-        {' This is where site admins will log in to manage your website.'}
+        <b>Process Valve Solutions</b>
       </p>
+      <p>Sign in to edit products, pages, navigation and quote enquiries.</p>
     </div>
   )
 }

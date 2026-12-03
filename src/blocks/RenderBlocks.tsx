@@ -7,6 +7,16 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { EditorialBlocks } from '@/blocks/editorial/Component'
+
+const editorialTypes = new Set([
+  'textImage',
+  'gallery',
+  'technicalTable',
+  'downloads',
+  'relatedProducts',
+  'quoteButton',
+])
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -28,6 +38,10 @@ export const RenderBlocks: React.FC<{
       <Fragment>
         {blocks.map((block, index) => {
           const { blockType } = block
+
+          if (blockType && editorialTypes.has(blockType)) {
+            return <EditorialBlocks key={index} blocks={[block as never]} />
+          }
 
           if (blockType && blockType in blockComponents) {
             const Block = blockComponents[blockType]

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { editorialBlocks } from '../../blocks/editorial/config'
 import { Archive } from '../../blocks/ArchiveBlock/config'
 import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
@@ -23,6 +24,7 @@ import {
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
+  labels: { singular: 'General Page', plural: 'General Pages' },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -37,6 +39,9 @@ export const Pages: CollectionConfig<'pages'> = {
     slug: true,
   },
   admin: {
+    group: 'Content',
+    description:
+      'About, contact and other general pages. Reorder sections in the Content tab. Shared sections are rendered by src/blocks/editorial/Component.tsx and the page shell is src/app/(frontend)/[...slug]/page.tsx.',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -72,8 +77,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
-              required: true,
+              blocks: [...editorialBlocks, CallToAction, Content, MediaBlock, Archive, FormBlock],
               admin: {
                 initCollapsed: true,
               },
