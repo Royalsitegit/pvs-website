@@ -1,7 +1,7 @@
 /**
  * Shared catalogue content for design previews.
  * Kept static so each direction can be compared fairly without CMS edits.
- * EX1936 and Warren Morrison are intentionally omitted.
+ * EC1935 and Warren Morrison are intentionally omitted.
  */
 
 export const company = {

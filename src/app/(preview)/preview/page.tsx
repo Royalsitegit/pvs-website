@@ -29,11 +29,50 @@ export default function PreviewComparePage() {
           Design preview comparison
         </h1>
         <p style={{ color: '#526072', maxWidth: '40rem', fontSize: '1.05rem' }}>
-          Three directions for the homepage and the Worcester C44 product family page. Each preview uses the same
-          catalogue content. Styles are scoped to these routes and kept out of search indexing. The live site,
-          admin and quote workflow are unchanged.
+          Current focus: one product-launch homepage direction for approval. Earlier A/B/C catalogue previews remain
+          available below. Styles are scoped and noindexed. The live site, admin and quote workflow are unchanged.
         </p>
-        <div style={{ display: 'grid', gap: '1rem', marginTop: '2rem' }}>
+        <article
+          style={{
+            background: 'white',
+            border: '2px solid #1d4e89',
+            padding: '1.25rem 1.35rem',
+            marginTop: '1.5rem',
+          }}
+        >
+          <h2 style={{ margin: '0 0 0.4rem', fontSize: '1.35rem' }}>Product launch direction</h2>
+          <p style={{ margin: '0 0 1rem', color: '#526072' }}>
+            Off-white studio launch page with the valve and actuator assembly, product ranges and one project slot.
+          </p>
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', margin: 0 }}>
+            <Link
+              href="/preview/launch"
+              style={{
+                background: '#1d4e89',
+                color: 'white',
+                textDecoration: 'none',
+                fontWeight: 700,
+                padding: '0.65rem 0.9rem',
+              }}
+            >
+              Homepage preview
+            </Link>
+            <Link
+              href="/preview/launch/review"
+              style={{
+                border: '1px solid #d5dde6',
+                color: '#172033',
+                textDecoration: 'none',
+                fontWeight: 700,
+                padding: '0.65rem 0.9rem',
+              }}
+            >
+              Side-by-side review
+            </Link>
+          </p>
+        </article>
+        <h2 style={{ margin: '2rem 0 0.75rem', fontSize: '1.1rem' }}>Earlier A / B / C directions</h2>
+        <div style={{ display: 'grid', gap: '1rem' }}>
           {directions.map((direction) => (
             <article
               key={direction.id}

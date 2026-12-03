@@ -1,0 +1,545 @@
+.pvsp-launch {
+  --paper: #f3f4f2;
+  --ink: #1c2128;
+  --muted: #5c6570;
+  --line: #d5dae0;
+  --blue: #1a4f8a;
+  --blue-ink: #123a66;
+  --white: #ffffff;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: inherit;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+.pvsp-launch *,
+.pvsp-launch *::before,
+.pvsp-launch *::after {
+  box-sizing: border-box;
+}
+
+.pvsp-launch a {
+  color: inherit;
+}
+
+.pvsp-launch img {
+  display: block;
+  max-width: 100%;
+}
+
+.pvsp-launch h1,
+.pvsp-launch h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.pvsp-launch p {
+  margin: 0;
+}
+
+.pvsp-launch .wrap {
+  width: min(1280px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.pvsp-launch .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Preview chrome — hidden in screenshot mode */
+.pvsp-launch-chrome {
+  background: #111;
+  color: #eee;
+  font: 600 0.78rem/1.3 system-ui, sans-serif;
+  padding: 0.45rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pvsp-launch-chrome a {
+  color: #9ec5ff;
+  text-decoration: none;
+  margin-left: 0.85rem;
+}
+
+body.pvsp-shot .pvsp-launch-chrome {
+  display: none;
+}
+
+/* Header */
+.pvsp-launch .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 92%, white);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+}
+
+.pvsp-launch .site-header.is-solid {
+  border-bottom-color: var(--line);
+}
+
+.pvsp-launch .header-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+}
+
+.pvsp-launch .logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.pvsp-launch .logo img {
+  height: 58px;
+  width: auto;
+}
+
+.pvsp-launch .nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.75rem;
+}
+
+.pvsp-launch .nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pvsp-launch .nav a:hover {
+  color: var(--blue);
+}
+
+.pvsp-launch .header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pvsp-launch .icon-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.pvsp-launch .icon-btn:hover,
+.pvsp-launch .icon-btn[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  color: var(--blue);
+}
+
+.pvsp-launch .icon-btn svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.pvsp-launch .menu-btn {
+  display: none;
+}
+
+.pvsp-launch .search-panel {
+  display: none;
+  grid-column: 1 / -1;
+  padding-bottom: 0.85rem;
+}
+
+.pvsp-launch .search-panel.is-open {
+  display: block;
+}
+
+.pvsp-launch .search-panel form {
+  display: flex;
+  border: 1px solid var(--line);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.pvsp-launch .search-panel input {
+  flex: 1;
+  border: 0;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  background: transparent;
+}
+
+.pvsp-launch .search-panel button[type='submit'] {
+  border: 0;
+  background: var(--blue);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  padding: 0 1.1rem;
+  cursor: pointer;
+}
+
+.pvsp-launch .mobile-nav {
+  display: none;
+}
+
+/* Hero */
+.pvsp-launch .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 1.5rem 2rem;
+  min-height: calc(100vh - 4.5rem);
+  padding: 1.5rem 0 2.5rem;
+}
+
+.pvsp-launch .hero-copy {
+  max-width: 30rem;
+  padding: 1rem 0;
+}
+
+.pvsp-launch .hero-copy h1 {
+  font-size: clamp(2.75rem, 5.4vw, 4.6rem);
+  margin-bottom: 1rem;
+}
+
+.pvsp-launch .hero-copy .deck {
+  color: var(--muted);
+  font-size: 1.125rem;
+  max-width: 28rem;
+  margin-bottom: 1.6rem;
+}
+
+.pvsp-launch .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.pvsp-launch .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.pvsp-launch .btn.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.pvsp-launch .btn.primary:hover {
+  background: var(--blue-ink);
+}
+
+.pvsp-launch .btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.pvsp-launch .btn.secondary:hover {
+  border-color: var(--ink);
+}
+
+.pvsp-launch .hero-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(72vh, 640px);
+}
+
+.pvsp-launch .hero-media::before {
+  content: '';
+  position: absolute;
+  inset: 12% 8% 8% 12%;
+  background:
+    radial-gradient(ellipse at 55% 60%, rgba(26, 79, 138, 0.09), transparent 58%),
+    radial-gradient(ellipse at 50% 80%, rgba(28, 33, 40, 0.06), transparent 55%);
+  pointer-events: none;
+}
+
+.pvsp-launch .hero-media img {
+  position: relative;
+  width: min(100%, 680px);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Ranges */
+.pvsp-launch .section {
+  padding: 3.5rem 0 1rem;
+}
+
+.pvsp-launch .section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pvsp-launch .section-head h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+}
+
+.pvsp-launch .section-head p {
+  color: var(--muted);
+  max-width: 24rem;
+  font-size: 0.98rem;
+}
+
+.pvsp-launch .ranges {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.pvsp-launch .range {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pvsp-launch .range-frame {
+  aspect-ratio: 1;
+  background: var(--white);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.pvsp-launch .range-frame img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+}
+
+.pvsp-launch .range-ph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0.8rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  background:
+    linear-gradient(135deg, rgba(28, 33, 40, 0.03) 25%, transparent 25%) 0 0 / 14px 14px,
+    var(--paper);
+  border: 1px dashed color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+.pvsp-launch .range span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Project */
+.pvsp-launch .project {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  align-items: stretch;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.pvsp-launch .project-media {
+  min-height: 320px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+
+.pvsp-launch .project-media .range-ph {
+  border: 0;
+  min-height: 320px;
+  font-size: 0.92rem;
+  padding: 2rem;
+}
+
+.pvsp-launch .project-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.pvsp-launch .eyebrow {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.7rem;
+}
+
+.pvsp-launch .project-copy h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  margin-bottom: 0.85rem;
+}
+
+.pvsp-launch .project-copy p {
+  color: var(--muted);
+  font-size: 1.02rem;
+  margin-bottom: 1.25rem;
+  max-width: 28rem;
+}
+
+/* Footer */
+.pvsp-launch .site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.75rem 0 2rem;
+}
+
+.pvsp-launch .site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.pvsp-launch .site-footer strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.pvsp-launch .site-footer a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .pvsp-launch .wrap {
+    width: min(100% - 1.5rem, 1280px);
+  }
+
+  .pvsp-launch .header-row {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    min-height: 3.6rem;
+    gap: 0.75rem;
+  }
+
+  .pvsp-launch .logo img {
+    height: 42px;
+  }
+
+  .pvsp-launch .nav {
+    display: none;
+  }
+
+  .pvsp-launch .menu-btn {
+    display: inline-grid;
+  }
+
+  .pvsp-launch .mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0 0 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .pvsp-launch .mobile-nav.is-open {
+    display: flex;
+  }
+
+  .pvsp-launch .mobile-nav a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.75rem 0.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pvsp-launch .hero {
+    grid-template-columns: 1fr;
+    min-height: calc(100svh - 3.6rem);
+    gap: 0.75rem;
+    padding: 0.85rem 0 1.5rem;
+    align-content: start;
+  }
+
+  .pvsp-launch .hero-copy {
+    max-width: none;
+    padding: 0.35rem 0 0;
+    order: 1;
+  }
+
+  .pvsp-launch .hero-copy h1 {
+    font-size: clamp(2.15rem, 11vw, 2.7rem);
+    margin-bottom: 0.55rem;
+  }
+
+  .pvsp-launch .hero-copy .deck {
+    font-size: 0.98rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .pvsp-launch .actions {
+    margin-bottom: 0.35rem;
+  }
+
+  .pvsp-launch .hero-media {
+    order: 2;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .pvsp-launch .hero-media img {
+    width: min(100%, 360px);
+  }
+
+  .pvsp-launch .ranges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pvsp-launch .ranges .range:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .pvsp-launch .project {
+    grid-template-columns: 1fr;
+    padding-top: 1.5rem;
+  }
+
+  .pvsp-launch .section {
+    padding-top: 2.5rem;
+  }
+}
