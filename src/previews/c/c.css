@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap');
+
+.pvsp-c {
+  --ink: #1c242c;
+  --muted: #5f6b76;
+  --line: #d7dde3;
+  --paper: #f7f8f9;
+  --white: #ffffff;
+  --accent: #2f5f7a;
+  --accent-soft: #e4eef3;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'Libre Franklin', 'Segoe UI', sans-serif;
+  line-height: 1.55;
+}
+
+.pvsp-c * { box-sizing: border-box; }
+.pvsp-c a { color: inherit; }
+.pvsp-c img { max-width: 100%; display: block; }
+.pvsp-c h1, .pvsp-c h2, .pvsp-c h3 {
+  margin: 0 0 0.65rem;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.pvsp-c p { margin: 0 0 0.9rem; }
+.pvsp-c .wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
+.pvsp-c .wide { width: min(1280px, calc(100% - 2rem)); margin: 0 auto; }
+
+.pvsp-c .site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 8;
+}
+.pvsp-c .site-header .wrap {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem 0;
+}
+.pvsp-c .logo img { height: 56px; width: auto; }
+.pvsp-c .nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.pvsp-c .nav a { text-decoration: none; }
+.pvsp-c .nav a:hover { color: var(--accent); }
+.pvsp-c .header-tools {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.pvsp-c .search {
+  display: flex;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.pvsp-c .search input {
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.7rem;
+  font: inherit;
+  width: 170px;
+}
+.pvsp-c .search button,
+.pvsp-c .btn {
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.7rem 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  cursor: pointer;
+}
+.pvsp-c .btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.pvsp-c .intro {
+  padding: 3.5rem 0 2rem;
+}
+.pvsp-c .intro .brand {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+.pvsp-c .intro h1 {
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  max-width: 14ch;
+}
+.pvsp-c .intro .deck {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 40rem;
+}
+.pvsp-c .intro .contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+.pvsp-c .intro .contact a { color: var(--accent); text-decoration: none; }
+
+.pvsp-c .project {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+.pvsp-c .project .media {
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+  padding: 2.5rem;
+  min-height: 360px;
+}
+.pvsp-c .project img { width: min(380px, 100%); }
+.pvsp-c .project .copy {
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pvsp-c .eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+}
+
+.pvsp-c .section { padding: 1.5rem 0 2.75rem; }
+.pvsp-c .section h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.pvsp-c .supply {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.pvsp-c .supply a {
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pvsp-c .supply .media {
+  aspect-ratio: 4 / 3;
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+}
+.pvsp-c .supply img { width: 70%; height: 70%; object-fit: contain; }
+.pvsp-c .supply .pvsp-ph { width: 100%; height: 100%; border: 0; }
+.pvsp-c .supply .body { padding: 1rem 1.05rem 1.2rem; }
+.pvsp-c .supply h3 { font-size: 1.25rem; }
+.pvsp-c .supply p { margin: 0; color: var(--muted); }
+
+.pvsp-c .service-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.pvsp-c .service-row article {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+}
+.pvsp-c .service-row .pvsp-ph {
+  margin-bottom: 1rem;
+  min-height: 160px;
+}
+
+.pvsp-c .site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0;
+  background: var(--white);
+}
+.pvsp-c .site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+.pvsp-c .site-footer a { color: var(--accent); }
+
+.pvsp-c .product {
+  padding: 2rem 0 3rem;
+}
+.pvsp-c .crumbs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+.pvsp-c .crumbs a { color: var(--accent); text-decoration: none; }
+.pvsp-c .overview {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+.pvsp-c .overview .media {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 2rem;
+  display: grid;
+  place-items: center;
+}
+.pvsp-c .overview img { width: min(340px, 100%); }
+.pvsp-c .panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.pvsp-c .panel h2 { font-size: 1.55rem; }
+.pvsp-c .specs {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.pvsp-c .specs div {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.pvsp-c .specs dt { font-weight: 700; }
+.pvsp-c .specs dd { margin: 0; }
+.pvsp-c .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+.pvsp-c .links a {
+  display: block;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .pvsp-c .site-header .wrap,
+  .pvsp-c .project,
+  .pvsp-c .supply,
+  .pvsp-c .service-row,
+  .pvsp-c .overview,
+  .pvsp-c .specs div {
+    grid-template-columns: 1fr;
+  }
+  .pvsp-c .search input { width: 120px; }
+  .pvsp-c .nav { justify-content: flex-start; }
+}
