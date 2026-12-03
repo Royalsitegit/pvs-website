@@ -19,16 +19,14 @@ export function LaunchChrome() {
   useEffect(() => {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
-    if (params.get('shot') === '1') {
-      document.body.classList.add('pvsp-shot')
-    }
+    if (params.get('shot') === '1') document.body.classList.add('pvsp-shot')
     return () => document.body.classList.remove('pvsp-shot')
   }, [])
 
   return (
     <>
       <div className="pvsp-launch-chrome">
-        <span>Design preview — product launch direction. Not the live site.</span>
+        <span>Design preview — reset visual direction. Not the live site.</span>
         <nav aria-label="Preview navigation">
           <Link href="/preview">All previews</Link>
           <Link href="/preview/launch/review">Side-by-side review</Link>
@@ -38,9 +36,9 @@ export function LaunchChrome() {
 
       <header className="site-header">
         <div className="wrap header-row">
-          <Link href="/preview/launch" className="logo" aria-label="Process Valve Solutions">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/pvs-logo.png" alt="Process Valve Solutions" />
+          <Link href="/preview/launch" className="wordmark" aria-label="Process Valve Solutions">
+            PVS
+            <span>Process Valve Solutions</span>
           </Link>
 
           <nav className="nav" aria-label="Primary">
@@ -68,6 +66,9 @@ export function LaunchChrome() {
                 <path d="M16.5 16.5 21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
             </button>
+            <Link className="quote-btn" href="/quote">
+              Request a quote
+            </Link>
             <button
               type="button"
               className="icon-btn menu-btn"
@@ -84,7 +85,9 @@ export function LaunchChrome() {
               </svg>
             </button>
           </div>
+        </div>
 
+        <div className="wrap">
           <div id={searchId} className={`search-panel${searchOpen ? ' is-open' : ''}`}>
             <form action="/search" method="get" role="search">
               <label className="sr" htmlFor="launch-q">
@@ -100,9 +103,6 @@ export function LaunchChrome() {
               <button type="submit">Search</button>
             </form>
           </div>
-        </div>
-
-        <div className="wrap">
           <nav id={menuId} className={`mobile-nav${menuOpen ? ' is-open' : ''}`} aria-label="Mobile">
             {nav.map((item) => (
               <Link key={item.href} href={item.href}>

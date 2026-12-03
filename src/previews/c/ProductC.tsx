@@ -12,10 +12,7 @@ export function ProductC() {
       <PreviewBanner direction="C · Project Portfolio" />
       <header className="site-header">
         <div className="wrap">
-          <Link href="/preview/c" className="logo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/pvs-logo.png" alt={company.legalName} />
-          </Link>
+          <Link href="." className="logo" style="font-weight:750;letter-spacing:-0.03em;color:inherit;text-decoration:none;font-size:1.25rem">PVS</Link>
           <nav className="nav" aria-label="Primary">
             <Link href="/preview/c">Home preview</Link>
             <a href="#overview">Overview</a>
@@ -49,7 +46,9 @@ export function ProductC() {
         <section className="overview" id="overview">
           <div className="media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={product.image} alt={product.imageAlt} />
+            <div className="pvsp-ph" role="img" aria-label={product.placeholder}>
+              <span>{product.placeholder}</span>
+            </div>
           </div>
           <div>
             <p className="eyebrow">{product.manufacturer} · Reference {product.reference}</p>

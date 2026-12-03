@@ -40,9 +40,9 @@ export default function PreviewComparePage() {
             marginTop: '1.5rem',
           }}
         >
-          <h2 style={{ margin: '0 0 0.4rem', fontSize: '1.35rem' }}>Product launch direction</h2>
+          <h2 style={{ margin: '0 0 0.4rem', fontSize: '1.35rem' }}>Reset visual direction</h2>
           <p style={{ margin: '0 0 1rem', color: '#526072' }}>
-            Off-white studio launch page with the valve and actuator assembly, product ranges and one project slot.
+            Cobalt hero, text wordmark, neutral photo slots, light catalogue and charcoal project band.
           </p>
           <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', margin: 0 }}>
             <Link

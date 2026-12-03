@@ -72,7 +72,7 @@
   align-items: end;
   background:
     linear-gradient(90deg, rgba(10, 12, 14, 0.88) 0%, rgba(10, 12, 14, 0.35) 55%, rgba(10, 12, 14, 0.2) 100%),
-    #0d1014 url('/brand/worcester.png') right 8% center / min(46vw, 520px) auto no-repeat;
+    #0d1014;
   border-bottom: 1px solid var(--line);
 }
 .pvsp-b .hero-copy {
@@ -292,7 +292,7 @@
   .pvsp-b .hero {
     background:
       linear-gradient(180deg, rgba(10, 12, 14, 0.35) 0%, rgba(10, 12, 14, 0.92) 58%),
-      #0d1014 url('/brand/worcester.png') center 18% / min(70vw, 320px) auto no-repeat;
+      #0d1014;
     min-height: 92vh;
   }
   .pvsp-b .hero-copy { padding-top: 10rem; }

@@ -12,10 +12,7 @@ export function ProductB() {
       <PreviewBanner direction="B · Industrial Photography" />
       <header className="site-header">
         <div className="wrap">
-          <Link href="/preview/b" className="logo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/pvs-logo.png" alt={company.legalName} />
-          </Link>
+          <Link href="." className="logo" style="font-weight:750;letter-spacing:-0.03em;color:inherit;text-decoration:none;font-size:1.25rem">PVS</Link>
           <nav className="nav" aria-label="Primary">
             <Link href="/preview/b">Home preview</Link>
             <a href={`/products/${product.categorySlug}`}>{product.categoryTitle}</a>
@@ -30,7 +27,9 @@ export function ProductB() {
       <section className="product-hero">
         <div className="media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={product.image} alt={product.imageAlt} />
+          <div className="pvsp-ph" role="img" aria-label={product.placeholder} style={{ minHeight: 280, width: '100%' }}>
+            <span>{product.placeholder}</span>
+          </div>
         </div>
         <div className="copy">
           <nav className="crumbs" aria-label="Breadcrumb">

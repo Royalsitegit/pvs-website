@@ -31,10 +31,7 @@ export function HomeA() {
       </div>
       <header className="site-header">
         <div className="wrap">
-          <Link href="/preview/a" className="logo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/pvs-logo.png" alt={company.legalName} />
-          </Link>
+          <Link href="." className="logo" style="font-weight:750;letter-spacing:-0.03em;color:inherit;text-decoration:none;font-size:1.25rem">PVS</Link>
           <nav className="nav" aria-label="Primary">
             <Link href="/preview/a#ranges">Products</Link>
             <Link href="/preview/a#services">Services</Link>
@@ -84,8 +81,7 @@ export function HomeA() {
           </div>
         </div>
         <div className="hero-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/worcester.png" alt="Worcester ball valve from the PVS catalogue" />
+          <PhotoPlaceholder label="Valve + actuator assembly" />
         </div>
       </section>
 
@@ -101,12 +97,7 @@ export function HomeA() {
             {primaryCategories.map((category) => (
               <a className="range" id={category.slug} key={category.slug} href={`/products/${category.slug}`}>
                 <div className="range-media">
-                  {'image' in category && category.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={category.image} alt={category.imageAlt} />
-                  ) : (
-                    <PhotoPlaceholder label={'placeholder' in category ? category.placeholder : category.title} />
-                  )}
+                  <PhotoPlaceholder label={category.placeholder} />
                 </div>
                 <div className="range-body">
                   <h3>{category.title}</h3>

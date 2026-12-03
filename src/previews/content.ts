@@ -22,32 +22,31 @@ export const primaryCategories = [
     slug: 'ball-valves',
     title: 'Ball Valves',
     summary: 'Three-piece and flanged ball valves, including multi-port, cryogenic, V-port and tank-bottom designs.',
-    image: '/brand/worcester.png',
-    imageAlt: 'Worcester ball valve',
+    placeholder: 'Ball valve',
   },
   {
     slug: 'butterfly-valves',
     title: 'Butterfly Valves',
     summary: 'Concentric rubber-seated, high-performance double-offset and triple-offset butterfly valves.',
-    placeholder: 'Photo placeholder: wafer butterfly valve on a workshop bench',
+    placeholder: 'Butterfly valve',
   },
   {
     slug: 'gate-globe-and-check',
     title: 'Gate, Globe & Check Valves',
     summary: 'API designs in carbon steel, stainless steel and alloy steel, with screwed or flanged ends.',
-    placeholder: 'Photo placeholder: flanged gate and globe valves',
+    placeholder: 'Gate / globe / check',
   },
   {
     slug: 'actuators',
     title: 'Actuators',
     summary: 'Pneumatic, hydraulic and electric actuators for quarter-turn and multi-turn valves.',
-    placeholder: 'Photo placeholder: pneumatic actuator on a ball valve',
+    placeholder: 'Actuator',
   },
   {
     slug: 'controls',
     title: 'Controls',
     summary: 'Switchboxes, solenoid valves, air filter regulators and positioners for actuated packages.',
-    placeholder: 'Photo placeholder: switchbox and solenoid assembly',
+    placeholder: 'Controls',
   },
 ] as const
 
@@ -79,13 +78,13 @@ export const services = [
     slug: 'actuated-valve-packages',
     title: 'Actuated valve packages',
     summary: 'Valves assembled with actuators, mounting kits and controls, ready for site installation.',
-    placeholder: 'Photo placeholder: Worcester ball valve with Norbro actuator package',
+    placeholder: 'Actuated package',
   },
   {
     slug: 'valve-modifications',
     title: 'Valve modifications',
     summary: 'End connection changes, stem extensions, mounting kits and other workshop modifications.',
-    placeholder: 'Photo placeholder: valve on a workshop bench during modification',
+    placeholder: 'Valve modification',
   },
 ] as const
 
@@ -94,8 +93,7 @@ export const caseStudy = {
   title: 'Worcester ball valves with Norbro actuators',
   summary:
     'Actuated ball valve packages assembled for industrial process duties, combining Worcester valves with Norbro actuators and accessories.',
-  image: '/brand/worcester.png',
-  imageAlt: 'Worcester ball valve used in an actuated package example',
+  placeholder: 'Featured project',
 }
 
 export const product = {
@@ -110,8 +108,7 @@ export const product = {
     'The C44 is the cryogenic variant of the Worcester Series 44 three-piece ball valve. Worcester datasheet PB105 Rev 06/03 states that it is suitable for low-temperature applications, including CO2, N2, Ar, O2, LNG and other liquid gases, in stainless steel or brass, sizes 8–50 mm (¼"–2").',
     'The same datasheet describes the Series 44/459 as a three-piece reduced-bore ball valve with an anti-blowout stem, anti-static stem design and cavity-pressure-relieving seats. Confirm the current figure code, seat build and pressure/temperature rating against the latest Flowserve issue before quoting.',
   ],
-  image: '/brand/worcester.png',
-  imageAlt: 'Worcester Controls ball valve',
+  placeholder: 'Worcester C44',
   datasheetHref: '/brand/worcester-44-459.pdf',
   datasheetLabel: 'Series 44/459 datasheet (PB105 Rev 06/03, includes C44)',
   quoteHref: '/quote?product=Worcester+C44&reference=C44',
